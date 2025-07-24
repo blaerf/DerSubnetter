@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="DerSubnetter.View.MainWindow"
+        Title="DerSubnetter.View">
+    <Grid ColumnDefinitions="50*,50*" RowDefinitions="*,Auto">
+        <TabControl Grid.Column="0" Grid.Row="0" Margin="24,24,12,24">
+            <TabItem Header="IPv4">
+                <StackPanel>
+                    <Border x:Name="SubnettingType" Margin="16">
+                        <StackPanel>
+                            <RadioButton x:Name="BtnSubnettingStatic" Content="statisch" GroupName="SubnetingType" IsChecked="True"></RadioButton>
+                            <RadioButton x:Name="BtnSubnettingDynamic" Content="dynamisch" GroupName="SubnetingType"></RadioButton>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="SubnettingOptionsStatic">
+                        <StackPanel>
+                            <Label Target="NetworkAddress">Netzwerk-Adresse</Label>
+                            <TextBox x:Name="NetworkAddress"></TextBox>
+                            <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False"></TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <Label Target="NetworkSubnetmask">Subnetzmaske</Label>
+                                    <TextBox x:Name="NetworkSubnetmask"></TextBox>
+                                    <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False"></TextBlock>
+                                </StackPanel>
+                                <StackPanel>
+                                    <Label Target="NetworkPrefix">Präfix</Label>
+                                    <TextBox x:Name="NetworkPrefix"></TextBox>
+                                </StackPanel>
+                            </StackPanel>
+                            <Label Target="Subnets">Anzahl Teilnetze</Label>
+                            <TextBox x:Name="Subnets"></TextBox>
+                            <Button x:Name="BtnCalculate">Berechnen</Button>
+                        </StackPanel>
+                        
+                    </Border>
+                    <Border x:Name="SubnettingOptionsDynamic" IsVisible="False">
+                        
+                    </Border>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="IPv6"></TabItem>
+        </TabControl>
+        <Border Grid.Row="0" Grid.Column="1" Height="300" Background="#19000000" VerticalAlignment="Top" Margin="12,54,24,24" CornerRadius="6">
+            <TextBlock x:Name="Details"></TextBlock>
+        </Border>
+    </Grid>
+</Window>

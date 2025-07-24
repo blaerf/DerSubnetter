@@ -1,0 +1,29 @@
+# Build directories
+bin/
+obj/
+
+# Rider and Resharper
+.idea/
+*.iml
+riderModule.iml
+_ReSharper.*/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.DotSettings
+*.DotSettings.user
+
+# NuGet packages
+/packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+
+# Log files
+*.log
+
+# Misc
