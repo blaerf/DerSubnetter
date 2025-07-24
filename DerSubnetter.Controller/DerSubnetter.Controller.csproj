@@ -7,8 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\DerSubnetter.Model\DerSubnetter.Model.csproj" />
-      <ProjectReference Include="..\DerSubnetter.Persistence\DerSubnetter.Persistence.csproj" />
+        <ProjectReference Include="..\DerSubnetter.Model\DerSubnetter.Model.csproj" />
+        <ProjectReference Include="..\DerSubnetter.Persistence\DerSubnetter.Persistence.csproj" />
     </ItemGroup>
 
 </Project>

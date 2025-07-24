@@ -2,7 +2,7 @@
 
 namespace DerSubnetter.Model.Models;
 
-public abstract class BaseSubnetModel:ISubnetModel
+public abstract class BaseSubnetModel : ISubnetModel
 {
     public string Name { get; set; }
     public string NetworkAddress { get; set; }
@@ -12,5 +12,4 @@ public abstract class BaseSubnetModel:ISubnetModel
     public int UsableHostCount { get; set; }
 
     public abstract bool IsIPv6 { get; }
-    
 }
