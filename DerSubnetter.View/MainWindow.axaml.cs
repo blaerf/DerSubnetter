@@ -7,7 +7,7 @@ namespace DerSubnetter.View;
 
 public partial class MainWindow : Window
 {
-    private IpV4Controller _ipV4Controller = new();
+    private readonly IpV4Controller _ipV4Controller = new();
     public MainWindow()
     {
         InitializeComponent();
@@ -20,8 +20,16 @@ public partial class MainWindow : Window
         uint mask = 0;
         string binaryIp = string.Empty;
         string binaryMask = string.Empty;
-        if (!string.IsNullOrWhiteSpace(NetworkAddress.Text) && _ipV4Controller.IsValidIPv4Network(NetworkAddress.Text))
+        bool validNetworkAddress = !string.IsNullOrWhiteSpace(NetworkAddress.Text) &&
+                                   _ipV4Controller.IsValidIPv4Network(NetworkAddress.Text);
+        bool validSubnetmask = !string.IsNullOrWhiteSpace(NetworkSubnetmask.Text) &&
+                               _ipV4Controller.IsValidSubnetMask(NetworkSubnetmask.Text);
+        bool validPrefix = !string.IsNullOrWhiteSpace(NetworkPrefix.Text) &&
+                           _ipV4Controller.IsValidPrefix(NetworkPrefix.Text);
+        
+        if (validNetworkAddress)
         {
+            ClearErrorMessages();
             // Binäre Adresse speichern und führende nullen einfügen die bei Konvertierung verloren gehen.
             ip = _ipV4Controller.GetIpv4Bin(NetworkAddress.Text!);
             binaryIp = Convert.ToString(ip, 2).PadLeft(32, '0');
@@ -37,8 +45,9 @@ public partial class MainWindow : Window
         }
 
 
-        if (!string.IsNullOrWhiteSpace(NetworkSubnetmask.Text) && _ipV4Controller.IsValidSubnetMask(NetworkSubnetmask.Text))
+        if (validSubnetmask || validPrefix)
         {
+            ClearErrorMessages();
             // Binäre Adresse speichern und führende nullen einfügen die bei Konvertierung verloren gehen.
             mask = _ipV4Controller.GetIpv4Bin(NetworkSubnetmask.Text!);
             binaryMask = Convert.ToString(mask, 2).PadLeft(32, '0');
@@ -53,7 +62,7 @@ public partial class MainWindow : Window
             ErrorNetworkSubnetmask.IsVisible = true;
         }
         
-        Details.Text = $"{ip}\n{binaryIp} \n{binaryMask}";
+        Details.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}";
         
         
         

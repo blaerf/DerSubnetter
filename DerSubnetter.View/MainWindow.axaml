@@ -19,16 +19,17 @@
                         <StackPanel>
                             <Label Target="NetworkAddress">Netzwerk-Adresse</Label>
                             <TextBox x:Name="NetworkAddress"></TextBox>
-                            <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False"></TextBlock>
+                            <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False" Classes="Error"></TextBlock>
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel>
                                     <Label Target="NetworkSubnetmask">Subnetzmaske</Label>
                                     <TextBox x:Name="NetworkSubnetmask"></TextBox>
-                                    <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False"></TextBlock>
+                                    <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False" Classes="Error"></TextBlock>
                                 </StackPanel>
                                 <StackPanel>
                                     <Label Target="NetworkPrefix">Präfix</Label>
                                     <TextBox x:Name="NetworkPrefix"></TextBox>
+                                    <TextBlock x:Name="ErrorNetworkPrefix" IsVisible="False" Classes="Error"></TextBlock>
                                 </StackPanel>
                             </StackPanel>
                             <Label Target="Subnets">Anzahl Teilnetze</Label>

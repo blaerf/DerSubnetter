@@ -24,6 +24,12 @@ public class IpV4Controller
         return Regex.IsMatch(input, pattern);
     }
 
+    public bool IsValidPrefix(string input)
+    {
+        string pattern = @"^/(3[0-2]|[12]?\d)$";
+        return Regex.IsMatch(input, pattern);
+    }
+
     public uint GetIpv4Bin(string ipv4Address)
     {
         // Array für die einzelnen Oktette der IPv4-Adresse
