@@ -76,4 +76,14 @@ public class IpV4Controller
         }
         return neededBits;
     }
+
+    public uint TestMethod(int numberOfSubnets)
+    {
+        uint result = 0;
+        for (int i = 0; (1 << i) <= numberOfSubnets; i++)
+        {
+            result = (uint)i;
+        }
+        return result;
+    }
 }
