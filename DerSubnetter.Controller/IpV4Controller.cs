@@ -62,28 +62,12 @@ public class IpV4Controller
         binaryMask = binaryMask.Insert(26, " ");
         return binaryMask;
     }
-
-    public int GetNeededBits(int numberOfSubnets)
+    
+    public uint GetNeededBits(int numberOfSubnets)
     {
-        int neededBits = 0;
-        for (int i = 0; i < numberOfSubnets; i++)
-        {
-            if (Math.Pow(2,i) >= numberOfSubnets)
-            {
-                neededBits = i;
-                break;
-            }
-        }
-        return neededBits;
-    }
-
-    public uint TestMethod(int numberOfSubnets)
-    {
-        uint result = 0;
-        for (int i = 0; (1 << i) <= numberOfSubnets; i++)
-        {
-            result = (uint)i;
-        }
-        return result;
+        int i = 0;
+        while ((1U << i) < numberOfSubnets)
+            i++;
+        return (uint)i;
     }
 }

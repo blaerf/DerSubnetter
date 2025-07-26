@@ -61,7 +61,7 @@ public partial class MainWindow : Window
             ClearErrorMessages();
             if (int.TryParse(Subnets.Text, out subnets))
             {
-                subnets = (int)_ipV4Controller.TestMethod(subnets);
+                subnets = (int)_ipV4Controller.GetNeededBits(subnets);
             } 
 
         }
