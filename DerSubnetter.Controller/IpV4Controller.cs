@@ -56,9 +56,9 @@ public class IpV4Controller
         return ip;
     }
 
-    public uint GetSubnetmaskFromPrefix(string subnetmask)
+    public uint GetSubnetmaskFromPrefix(string prefix)
     {
-        if (!int.TryParse(subnetmask, out var subnetmaskBin)) return 0;
+        if (!int.TryParse(prefix, out var subnetmaskBin)) return 0;
 
         return uint.MaxValue << (32 - subnetmaskBin);
     }
@@ -101,6 +101,7 @@ public class IpV4Controller
                 Name = i.ToString(),
                 NetworkAddress = GetIpAdress(subnetAddress),
                 FirstHost = GetIpAdress(GetFirstUsableNetworkAdress(subnetAddress)),
+                UsableHostCount = GetUsableHosts(shift)
             });
             subnetAddresses.Add(GetIpAdress(subnetAddress));
         }
@@ -136,8 +137,9 @@ public class IpV4Controller
         return 0;
     }
 
-    public uint GetUsableHosts(uint networkAdress)
+    public int GetUsableHosts(int hostBits)
     {
-        return 0;
+        
+        return (1 << hostBits)-2;
     }
 }
