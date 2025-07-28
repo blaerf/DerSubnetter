@@ -1,4 +1,6 @@
 ﻿using System.Text.RegularExpressions;
+using DerSubnetter.Model.Interfaces;
+using DerSubnetter.Model.Models;
 
 namespace DerSubnetter.Controller;
 
@@ -83,6 +85,7 @@ public class IpV4Controller
     public List<string> GetNetworkAdresses(uint networkAdress, uint prefix, uint neededBits)
     {
         List<string> subnetAddresses = new();
+        List<ISubnetModel> subnetList = new();
 
         int subnetCount = 1 << (int)neededBits;
 
@@ -93,6 +96,12 @@ public class IpV4Controller
             uint subnetIndex = (uint)i << shift;
 
             uint subnetAddress = networkAdress | subnetIndex;
+            subnetList.Add(new IpV4SubnetModel
+            {
+                Name = i.ToString(),
+                NetworkAddress = GetIpAdress(subnetAddress),
+                FirstHost = GetIpAdress(GetFirstUsableNetworkAdress(subnetAddress)),
+            });
             subnetAddresses.Add(GetIpAdress(subnetAddress));
         }
         return subnetAddresses;
