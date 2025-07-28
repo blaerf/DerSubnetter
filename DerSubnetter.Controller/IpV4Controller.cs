@@ -99,16 +99,18 @@ public class IpV4Controller
             subnetList.Add(new IpV4SubnetModel
             {
                 Name = i.ToString(),
-                NetworkAddress = GetIpAdress(subnetAddress),
-                FirstHost = GetIpAdress(GetFirstUsableNetworkAdress(subnetAddress)),
-                UsableHostCount = GetUsableHosts(shift)
+                NetworkAddress = GetIpAddress(subnetAddress),
+                FirstHost = GetIpAddress(GetFirstUsableNetworkAdress(subnetAddress)),
+                UsableHostCount = GetUsableHosts(shift),
+                BroadcastAddress = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)),
+                LastHost = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)-1)
             });
-            subnetAddresses.Add(GetIpAdress(subnetAddress));
+            subnetAddresses.Add(GetIpAddress(subnetAddress));
         }
         return subnetAddresses;
     }
 
-    private string GetIpAdress(uint ipAdress)
+    private string GetIpAddress(uint ipAdress)
     {
         var ipOctets = new uint[4];
         List<string> ipAddress = new();
@@ -122,22 +124,23 @@ public class IpV4Controller
         return ipString;
     }
 
-    public uint GetFirstUsableNetworkAdress(uint networkAdress)
+    private uint GetFirstUsableNetworkAdress(uint networkAddress)
     {
-        return networkAdress +1;
+        return networkAddress +1;
     }
 
-    public uint GetLastUsableNetworkAddress(uint networkAdress)
-    {
-        return 0;
-    }
-
-    public uint GetBroadcastAddress(uint networkAdress)
+    public uint GetLastUsableNetworkAddress(uint networkAddress)
     {
         return 0;
     }
 
-    public int GetUsableHosts(int hostBits)
+    public uint GetBroadcastAddress(uint networkAdress, int hostBits)
+    {
+        uint hostBitsMask = (1u << hostBits) - 1;
+        return networkAdress | hostBitsMask;
+    }
+
+    private int GetUsableHosts(int hostBits)
     {
         
         return (1 << hostBits)-2;
