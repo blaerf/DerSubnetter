@@ -82,7 +82,7 @@ public class IpV4Controller
         return (uint)i;
     }
 
-    public List<string> GetNetworkAdresses(uint networkAdress, uint prefix, uint neededBits)
+    public List<ISubnetModel> GetNetworkAdresses(uint networkAdress, uint prefix, uint neededBits)
     {
         List<string> subnetAddresses = new();
         List<ISubnetModel> subnetList = new();
@@ -109,7 +109,7 @@ public class IpV4Controller
             });
             subnetAddresses.Add(GetIpAddress(subnetAddress));
         }
-        return subnetAddresses;
+        return subnetList;
     }
 
     private string GetIpAddress(uint ipAdress)

@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:model="clr-namespace:DerSubnetter.Model.Models;assembly=DerSubnetter.Model"
         x:Class="DerSubnetter.View.MainWindow"
         Title="DerSubnetter.View">
     <Grid ColumnDefinitions="50*,50*" RowDefinitions="*,Auto">
@@ -50,7 +51,19 @@
             <TextBlock x:Name="Details" />
         </Border>
         <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
-            <ListBox x:Name="NetworksListBox"></ListBox>
+            <ListBox x:Name="NetworksListBox">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="model:IpV4SubnetModel">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name}" Margin="0,0,10,0"/>
+                            <TextBlock Text="{Binding NetworkAddress}" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding FirstHost}" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding LastHost}" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding BroadcastAddress}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </Border>
     </Grid>
 </Window>

@@ -72,7 +72,7 @@ public partial class MainWindow : Window
 
         Details.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
         
-        List<string> networks =_ipV4Controller.GetNetworkAdresses(ip, 24, (uint)subnets);
+        List<ISubnetModel> networks =_ipV4Controller.GetNetworkAdresses(ip, 24, (uint)subnets);
 
         NetworksListBox.ItemsSource = networks;
     }
