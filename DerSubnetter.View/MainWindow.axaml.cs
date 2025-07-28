@@ -1,6 +1,9 @@
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using DerSubnetter.Controller;
+using DerSubnetter.Model;
+using DerSubnetter.Model.Interfaces;
 
 namespace DerSubnetter.View;
 
@@ -12,6 +15,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         BtnCalculate.Click += BtnCalculateOnClick;
+        NetworksListBox.SelectionChanged += ListBoxNetworkOnClick;
     }
 
     private void BtnCalculateOnClick(object? sender, RoutedEventArgs e)
@@ -67,6 +71,15 @@ public partial class MainWindow : Window
         }
 
         Details.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
+        
+        List<string> networks =_ipV4Controller.GetNetworkAdresses(ip, 24, (uint)subnets);
+
+        NetworksListBox.ItemsSource = networks;
+    }
+
+    private void ListBoxNetworkOnClick(object? sender, RoutedEventArgs e)
+    {
+        
     }
 
     private void ClearErrorMessages()

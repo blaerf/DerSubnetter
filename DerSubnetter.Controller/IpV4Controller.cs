@@ -4,6 +4,15 @@ namespace DerSubnetter.Controller;
 
 public class IpV4Controller
 {
+    private uint _networkAdress = 0;
+    private uint _subnetMask = 0;
+    private uint _prefix = 0;
+    private uint _numberOfSubnets = 0;
+    private uint _neededBits = 0;
+    private uint _usableHosts = 0;
+    private uint _firstUsableHostAddress = 0;
+    private uint _lastUsableHostAddress = 0;
+    private uint _broadcastAddress = 0;
     public bool IsValidIPv4Network(string input)
     {
         var pattern = @"^(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\." +
@@ -69,5 +78,57 @@ public class IpV4Controller
         while ((1U << i) < numberOfSubnets)
             i++;
         return (uint)i;
+    }
+
+    public List<string> GetNetworkAdresses(uint networkAdress, uint prefix, uint neededBits)
+    {
+        List<string> subnetAddresses = new();
+
+        int subnetCount = 1 << (int)neededBits;
+
+        for (int i = 0; i < subnetCount; i++)
+        {
+    
+            int shift = 32 - ((int)prefix + (int)neededBits);
+            uint subnetIndex = (uint)i << shift;
+
+            uint subnetAddress = networkAdress | subnetIndex;
+            subnetAddresses.Add(GetIpAdress(subnetAddress));
+        }
+        return subnetAddresses;
+    }
+
+    private string GetIpAdress(uint ipAdress)
+    {
+        var ipOctets = new uint[4];
+        List<string> ipAddress = new();
+
+        ipOctets[0] = (ipAdress >> 24) & 0xFF;
+        ipOctets[1] = (ipAdress >> 16) & 0xFF;
+        ipOctets[2] = (ipAdress >> 8) & 0xFF;
+        ipOctets[3] = ipAdress & 0xFF;
+        
+        string ipString = $"{ ipOctets[0]}.{ipOctets[1]}.{ipOctets[2]}.{ipOctets[3]}";
+        return ipString;
+    }
+
+    public uint GetFirstUsableNetworkAdress(uint networkAdress)
+    {
+        return networkAdress +1;
+    }
+
+    public uint GetLastUsableNetworkAddress(uint networkAdress)
+    {
+        return 0;
+    }
+
+    public uint GetBroadcastAddress(uint networkAdress)
+    {
+        return 0;
+    }
+
+    public uint GetUsableHosts(uint networkAdress)
+    {
+        return 0;
     }
 }
