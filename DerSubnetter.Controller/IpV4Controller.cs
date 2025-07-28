@@ -103,7 +103,9 @@ public class IpV4Controller
                 FirstHost = GetIpAddress(GetFirstUsableNetworkAdress(subnetAddress)),
                 UsableHostCount = GetUsableHosts(shift),
                 BroadcastAddress = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)),
-                LastHost = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)-1)
+                LastHost = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)-1),
+                SubnetMask = GetIpAddress(GetSubnetmaskFromPrefix((prefix-neededBits).ToString())),
+                Prefix = (int)prefix+(int)neededBits
             });
             subnetAddresses.Add(GetIpAddress(subnetAddress));
         }
