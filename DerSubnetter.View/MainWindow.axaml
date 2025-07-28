@@ -49,5 +49,8 @@
                 Margin="12,54,24,24" CornerRadius="6">
             <TextBlock x:Name="Details" />
         </Border>
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <ListBox x:Name="NetworksListBox"></ListBox>
+        </Border>
     </Grid>
 </Window>
