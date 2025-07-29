@@ -7,6 +7,7 @@
     <Application.Styles>
         <FluentTheme />
         <StyleInclude Source="Styles/Font.axaml" />
+        <StyleInclude Source="Styles/ListBox.axaml" />
     </Application.Styles>
     <Application.Resources>
         <ResourceDictionary>
