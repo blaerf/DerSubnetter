@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using DerSubnetter.Controller;
 using DerSubnetter.Model.Models;
@@ -16,6 +17,23 @@ public partial class MainWindow : Window
         InitializeComponent();
         BtnCalculate.Click += BtnCalculateOnClick;
         NetworksListBox.SelectionChanged += ListBoxNetwork_OnSelectionChanged;
+        SubnettingType.Tapped += SubnettingTypeOnTapped;
+    }
+
+    private void SubnettingTypeOnTapped(object? sender, TappedEventArgs e)
+    {
+        if (BtnSubnettingStatic.IsChecked == true && BtnSubnettingDynamic.IsChecked == false)
+        {
+            SubnettingOptionsStatic.IsVisible = true;
+            SubnettingOptionsDynamic.IsVisible = false;
+        }
+        else if (BtnSubnettingStatic.IsChecked == false && BtnSubnettingDynamic.IsChecked == true)
+        {
+            SubnettingOptionsStatic.IsVisible = false;
+            SubnettingOptionsDynamic.IsVisible = true;
+        }
+        //SubnettingOptionsStatic.IsVisible = !SubnettingOptionsStatic.IsVisible;
+        //SubnettingOptionsDynamic.IsVisible = !SubnettingOptionsDynamic.IsVisible;
     }
 
     private void BtnCalculateOnClick(object? sender, RoutedEventArgs e)
@@ -33,6 +51,8 @@ public partial class MainWindow : Window
         var validPrefix = !string.IsNullOrWhiteSpace(NetworkPrefix.Text) &&
                           _ipV4Controller.IsValidPrefix(NetworkPrefix.Text);
         var validSubnets = !string.IsNullOrWhiteSpace(Subnets.Text);
+        
+        NetworksListBox.SelectedItem = null;
 
         if (validNetworkAddress)
         {
@@ -74,7 +94,7 @@ public partial class MainWindow : Window
             if (int.TryParse(Subnets.Text, out subnets)) subnets = (int)_ipV4Controller.GetNeededBits(subnets);
         }
 
-        DetailsTextBox.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
+        //DetailsTextBox.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
 
         var networks = _ipV4Controller.GetNetworkAdresses(ip, prefix, (uint)subnets);
 
@@ -90,10 +110,15 @@ public partial class MainWindow : Window
             
             NetworkNameTextBox.Text = ipv4Subnet.Name;
             NetworkAddressTextBox.Text = ipv4Subnet.NetworkAddress;
+            NetworkAddressTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.NetworkAddress)) + ")";
             FirstHostTextBox.Text = ipv4Subnet.FirstHost;
+            FirstHostTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.FirstHost)) + ")";
             LastHostTextBox.Text = ipv4Subnet.LastHost;
+            LastHostTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.LastHost)) + ")";
             BroadcastTextBox.Text = ipv4Subnet.BroadcastAddress;
+            BroadcastTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.BroadcastAddress)) + ")";
             SubnetmaskTextBox.Text = ipv4Subnet.SubnetMask;
+            SubnetmaskTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.SubnetMask)) + ")";
             PrefixTextBox.Text = ipv4Subnet.Prefix.ToString();
             UsableHostsTextBox.Text = ipv4Subnet.UsableHostCount.ToString();
         }

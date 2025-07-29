@@ -14,12 +14,19 @@
     <Style Selector="Label.Header">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="Margin" Value="0,0,0,8" />
         <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderBrush" Value="#50000000" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
     </Style>
     
     <Style Selector="TextBlock.Entry">
         <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    
+    <Style Selector="TextBlock.Binary">
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="Margin" Value="0,0,0,16" />
     </Style>
 </Styles>
