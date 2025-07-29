@@ -10,4 +10,16 @@
     <Style Selector="TextBlock.Error">
         <Setter Property="Foreground" Value="Red" />
     </Style>
+    
+    <Style Selector="Label.Header">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    
+    <Style Selector="TextBlock.Entry">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
 </Styles>
