@@ -8,13 +8,27 @@ public class IpV4Controller
 {
     private uint _networkAdress = 0;
     private uint _subnetMask = 0;
-    private uint _prefix = 0;
-    private uint _numberOfSubnets = 0;
+    private int _prefix = 0;
+    private int _numberOfSubnets = 0;
     private uint _neededBits = 0;
     private uint _usableHosts = 0;
     private uint _firstUsableHostAddress = 0;
     private uint _lastUsableHostAddress = 0;
     private uint _broadcastAddress = 0;
+
+    public IpV4Controller()
+    {
+        
+    }
+
+    public IpV4Controller(uint networkAdress, int numberOfSubnets, int prefix)
+    {
+        _networkAdress = networkAdress;
+        _prefix = prefix;
+        _numberOfSubnets = numberOfSubnets;
+    }
+    
+
     public bool IsValidIPv4Network(string input)
     {
         var pattern = @"^(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\." +
@@ -82,7 +96,7 @@ public class IpV4Controller
         return (uint)i;
     }
 
-    public List<ISubnetModel> GetNetworkAdresses(uint networkAdress, uint prefix, uint neededBits)
+    public List<ISubnetModel> GetNetworkAdresses(uint networkAdress, int prefix, uint neededBits)
     {
         List<string> subnetAddresses = new();
         List<ISubnetModel> subnetList = new();
@@ -92,35 +106,34 @@ public class IpV4Controller
         for (int i = 0; i < subnetCount; i++)
         {
     
-            int shift = 32 - ((int)prefix + (int)neededBits);
+            int shift = 32 - (prefix + (int)neededBits);
             uint subnetIndex = (uint)i << shift;
 
             uint subnetAddress = networkAdress | subnetIndex;
             subnetList.Add(new IpV4SubnetModel
             {
-                Name = i.ToString(),
+                Name = (i+1).ToString(),
                 NetworkAddress = GetIpAddress(subnetAddress),
                 FirstHost = GetIpAddress(GetFirstUsableNetworkAdress(subnetAddress)),
                 UsableHostCount = GetUsableHosts(shift),
                 BroadcastAddress = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)),
                 LastHost = GetIpAddress(GetBroadcastAddress(subnetAddress, shift)-1),
-                SubnetMask = GetIpAddress(GetSubnetmaskFromPrefix((prefix-neededBits).ToString())),
-                Prefix = (int)prefix+(int)neededBits
+                SubnetMask = GetIpAddress(GetSubnetmaskFromPrefix((prefix+neededBits).ToString())),
+                Prefix = prefix+(int)neededBits
             });
             subnetAddresses.Add(GetIpAddress(subnetAddress));
         }
         return subnetList;
     }
 
-    private string GetIpAddress(uint ipAdress)
+    private string GetIpAddress(uint ipAddress)
     {
         var ipOctets = new uint[4];
-        List<string> ipAddress = new();
 
-        ipOctets[0] = (ipAdress >> 24) & 0xFF;
-        ipOctets[1] = (ipAdress >> 16) & 0xFF;
-        ipOctets[2] = (ipAdress >> 8) & 0xFF;
-        ipOctets[3] = ipAdress & 0xFF;
+        ipOctets[0] = (ipAddress >> 24) & 0xFF;
+        ipOctets[1] = (ipAddress >> 16) & 0xFF;
+        ipOctets[2] = (ipAddress >> 8) & 0xFF;
+        ipOctets[3] = ipAddress & 0xFF;
         
         string ipString = $"{ ipOctets[0]}.{ipOctets[1]}.{ipOctets[2]}.{ipOctets[3]}";
         return ipString;
@@ -131,7 +144,7 @@ public class IpV4Controller
         return networkAddress +1;
     }
 
-    public uint GetLastUsableNetworkAddress(uint networkAddress)
+    public uint GetLastUsableNetworkAddress(uint networkAddress, int hostBits)
     {
         return 0;
     }
