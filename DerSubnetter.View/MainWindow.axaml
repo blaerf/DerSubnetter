@@ -6,64 +6,120 @@
         xmlns:model="clr-namespace:DerSubnetter.Model.Models;assembly=DerSubnetter.Model"
         x:Class="DerSubnetter.View.MainWindow"
         Title="DerSubnetter.View">
-    <Grid ColumnDefinitions="50*,50*" RowDefinitions="*,Auto">
-        <TabControl Grid.Column="0" Grid.Row="0" Margin="24,24,12,24">
+    <Grid ColumnDefinitions="50*,50*" RowDefinitions="Auto, *" Margin="24">
+        <TabControl Grid.Column="0" Grid.Row="0" Margin="0,0,12,0">
+            <!-- IPv4 Tab -->
             <TabItem Header="IPv4">
-                <StackPanel>
-                    <Border x:Name="SubnettingType" Margin="16">
-                        <StackPanel>
-                            <RadioButton x:Name="BtnSubnettingStatic" Content="statisch" GroupName="SubnetingType"
-                                         IsChecked="True" />
-                            <RadioButton x:Name="BtnSubnettingDynamic" Content="dynamisch" GroupName="SubnetingType" />
-                        </StackPanel>
-                    </Border>
-                    <Border x:Name="SubnettingOptionsStatic">
-                        <StackPanel>
-                            <Label Target="NetworkAddress">Netzwerk-Adresse</Label>
-                            <TextBox x:Name="NetworkAddress" />
-                            <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False" Classes="Error" />
-                            <StackPanel Orientation="Horizontal">
-                                <StackPanel>
-                                    <Label Target="NetworkSubnetmask">Subnetzmaske</Label>
-                                    <TextBox x:Name="NetworkSubnetmask" />
-                                    <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False" Classes="Error" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <Label Target="NetworkPrefix">Präfix</Label>
-                                    <TextBox x:Name="NetworkPrefix" />
-                                    <TextBlock x:Name="ErrorNetworkPrefix" IsVisible="False" Classes="Error" />
-                                </StackPanel>
+                <Border Padding="16">
+                    <StackPanel>
+                        <Border x:Name="SubnettingType">
+                            <StackPanel>
+                                <RadioButton x:Name="BtnSubnettingStatic" Content="statisch" GroupName="SubnetingType"
+                                             IsChecked="True" />
+                                <RadioButton x:Name="BtnSubnettingDynamic" Content="dynamisch"
+                                             GroupName="SubnetingType" />
                             </StackPanel>
-                            <Label Target="Subnets">Anzahl Teilnetze</Label>
-                            <TextBox x:Name="Subnets" />
-                            <TextBlock x:Name="ErrorSubnets" IsVisible="False" Classes="Error" />
-                            <Button x:Name="BtnCalculate">Berechnen</Button>
-                        </StackPanel>
+                        </Border>
+                        <Border x:Name="SubnettingOptionsStatic">
+                            <StackPanel>
+                                <Label Target="NetworkAddress">Netzwerk-Adresse</Label>
+                                <TextBox x:Name="NetworkAddress" />
+                                <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False" Classes="Error" />
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel>
+                                        <Label Target="NetworkSubnetmask">Subnetzmaske</Label>
+                                        <TextBox x:Name="NetworkSubnetmask" />
+                                        <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False" Classes="Error" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <Label Target="NetworkPrefix">Präfix</Label>
+                                        <TextBox x:Name="NetworkPrefix" />
+                                        <TextBlock x:Name="ErrorNetworkPrefix" IsVisible="False" Classes="Error" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Label Target="Subnets">Anzahl Teilnetze</Label>
+                                <TextBox x:Name="Subnets" />
+                                <TextBlock x:Name="ErrorSubnets" IsVisible="False" Classes="Error" />
+                                <Button x:Name="BtnCalculate">Berechnen</Button>
+                            </StackPanel>
 
-                    </Border>
-                    <Border x:Name="SubnettingOptionsDynamic" IsVisible="False" />
-                </StackPanel>
+                        </Border>
+                        <Border x:Name="SubnettingOptionsDynamic" IsVisible="False" />
+                    </StackPanel>
+                </Border>
             </TabItem>
+            <!-- IPv6 Tab -->
             <TabItem Header="IPv6" />
         </TabControl>
+        <!-- Details -->
         <Border Grid.Row="0" Grid.Column="1" Height="300" Background="#19000000" VerticalAlignment="Top"
-                Margin="12,54,24,24" CornerRadius="6">
-            <TextBlock x:Name="Details" />
+                Margin="12,30,0,0" CornerRadius="6" Padding="16">
+            <StackPanel>
+                <Grid ColumnDefinitions="50*,50*" x:Name="DetailsGrid" IsVisible="False">
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Netzwerk-Id" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="NetworkNameTextBox" />
+                        <Label Content="Netzwerk" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="NetworkAddressTextBox" />
+                        <Label Content="Erster Host" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="FirstHostTextBox" />
+                        <Label Content="Letzter Host" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="LastHostTextBox" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Label Content="Broadcast-Adresse" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="BroadcastTextBox" />
+                        <Label Content="Subnetzmaske" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="SubnetmaskTextBox" />
+                        <Label Content="Prefix" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="PrefixTextBox" />
+                        <Label Content="Nutzbare Adressen" Classes="Header" />
+                        <TextBlock Classes="Entry" x:Name="UsableHostsTextBox" />
+                    </StackPanel>
+                </Grid>
+                
+                <TextBlock x:Name="DetailsTextBox" />
+            </StackPanel>
         </Border>
-        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
-            <ListBox x:Name="NetworksListBox">
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="model:IpV4SubnetModel">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding Name}" Margin="0,0,10,0"/>
-                            <TextBlock Text="{Binding NetworkAddress}" Margin="0,0,10,0" />
-                            <TextBlock Text="{Binding FirstHost}" Margin="0,0,10,0" />
-                            <TextBlock Text="{Binding LastHost}" Margin="0,0,10,0" />
-                            <TextBlock Text="{Binding BroadcastAddress}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+        <!--Result Box -->
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="#19000000" CornerRadius="6"
+                Margin="0,24,0,0" Padding="16">
+            <Grid RowDefinitions="Auto,*" Grid.IsSharedSizeScope="True">
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="A" />
+                        <ColumnDefinition SharedSizeGroup="B" />
+                        <ColumnDefinition SharedSizeGroup="C" />
+                        <ColumnDefinition SharedSizeGroup="D" />
+                        <ColumnDefinition SharedSizeGroup="E" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Netz-Id" Width="70" />
+                    <TextBlock Grid.Column="1" Text="Netzadresse" Width="130" />
+                    <TextBlock Grid.Column="2" Text="erster Host" Width="130" />
+                    <TextBlock Grid.Column="3" Text="letzter Host" Width="130" />
+                    <TextBlock Grid.Column="4" Text="Broadcast" Width="130" />
+                </Grid>
+                <ListBox Grid.Row="1" x:Name="NetworksListBox" SelectionMode="Single" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="model:IpV4SubnetModel">
+                            <Grid RowDefinitions="auto">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="A" />
+                                    <ColumnDefinition SharedSizeGroup="B" />
+                                    <ColumnDefinition SharedSizeGroup="C" />
+                                    <ColumnDefinition SharedSizeGroup="D" />
+                                    <ColumnDefinition SharedSizeGroup="E" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" Width="70" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding NetworkAddress}" Width="130" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding FirstHost}" Width="130" />
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding LastHost}" Width="130" />
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="{Binding BroadcastAddress}" Width="130" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
         </Border>
     </Grid>
 </Window>

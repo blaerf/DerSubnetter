@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+using System;
+using System.Numerics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using DerSubnetter.Controller;
-using DerSubnetter.Model;
-using DerSubnetter.Model.Interfaces;
+using DerSubnetter.Model.Models;
 
 namespace DerSubnetter.View;
 
@@ -15,23 +15,24 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         BtnCalculate.Click += BtnCalculateOnClick;
-        NetworksListBox.SelectionChanged += ListBoxNetworkOnClick;
+        NetworksListBox.SelectionChanged += ListBoxNetwork_OnSelectionChanged;
     }
 
     private void BtnCalculateOnClick(object? sender, RoutedEventArgs e)
     {
         uint ip = 0;
         uint mask = 0;
+        var prefix = 0;
         var binaryIp = string.Empty;
         var binaryMask = string.Empty;
-        int subnets = 0;
+        var subnets = 0;
         var validNetworkAddress = !string.IsNullOrWhiteSpace(NetworkAddress.Text) &&
                                   _ipV4Controller.IsValidIPv4Network(NetworkAddress.Text);
         var validSubnetmask = !string.IsNullOrWhiteSpace(NetworkSubnetmask.Text) &&
                               _ipV4Controller.IsValidSubnetMask(NetworkSubnetmask.Text);
         var validPrefix = !string.IsNullOrWhiteSpace(NetworkPrefix.Text) &&
                           _ipV4Controller.IsValidPrefix(NetworkPrefix.Text);
-        bool validSubnets = !string.IsNullOrWhiteSpace(Subnets.Text);
+        var validSubnets = !string.IsNullOrWhiteSpace(Subnets.Text);
 
         if (validNetworkAddress)
         {
@@ -44,13 +45,20 @@ public partial class MainWindow : Window
             ErrorNetworkAddress.Text = "Please enter a valid IP address.";
             ErrorNetworkAddress.IsVisible = true;
         }
-        
+
         if (validSubnetmask || validPrefix)
         {
             ClearErrorMessages();
             if (validSubnetmask)
+            {
                 mask = _ipV4Controller.GetIpv4Bin(NetworkSubnetmask.Text!);
-            else if (validPrefix) mask = _ipV4Controller.GetSubnetmaskFromPrefix(NetworkPrefix.Text!);
+                prefix = BitOperations.PopCount(mask);
+            }
+            else if (validPrefix)
+            {
+                mask = _ipV4Controller.GetSubnetmaskFromPrefix(NetworkPrefix.Text!);
+                prefix = Convert.ToInt16(NetworkPrefix.Text);
+            }
 
             binaryMask = _ipV4Controller.BitToString(mask);
         }
@@ -63,23 +71,32 @@ public partial class MainWindow : Window
         if (validSubnets)
         {
             ClearErrorMessages();
-            if (int.TryParse(Subnets.Text, out subnets))
-            {
-                subnets = (int)_ipV4Controller.GetNeededBits(subnets);
-            } 
-
+            if (int.TryParse(Subnets.Text, out subnets)) subnets = (int)_ipV4Controller.GetNeededBits(subnets);
         }
 
-        Details.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
-        
-        List<ISubnetModel> networks =_ipV4Controller.GetNetworkAdresses(ip, 24, (uint)subnets);
+        DetailsTextBox.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
+
+        var networks = _ipV4Controller.GetNetworkAdresses(ip, prefix, (uint)subnets);
 
         NetworksListBox.ItemsSource = networks;
     }
 
-    private void ListBoxNetworkOnClick(object? sender, RoutedEventArgs e)
+    private void ListBoxNetwork_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        
+        if (NetworksListBox.SelectedItem is IpV4SubnetModel ipv4Subnet)
+        {
+            DetailsTextBox.IsVisible = false;
+            DetailsGrid.IsVisible = true;
+            
+            NetworkNameTextBox.Text = ipv4Subnet.Name;
+            NetworkAddressTextBox.Text = ipv4Subnet.NetworkAddress;
+            FirstHostTextBox.Text = ipv4Subnet.FirstHost;
+            LastHostTextBox.Text = ipv4Subnet.LastHost;
+            BroadcastTextBox.Text = ipv4Subnet.BroadcastAddress;
+            SubnetmaskTextBox.Text = ipv4Subnet.SubnetMask;
+            PrefixTextBox.Text = ipv4Subnet.Prefix.ToString();
+            UsableHostsTextBox.Text = ipv4Subnet.UsableHostCount.ToString();
+        }
     }
 
     private void ClearErrorMessages()
