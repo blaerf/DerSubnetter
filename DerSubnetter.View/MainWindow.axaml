@@ -43,7 +43,7 @@
                                     </StackPanel>
                                 </StackPanel>
                                 <Label Classes="InputHeader" Target="Subnets">Anzahl Teilnetze</Label>
-                                <TextBox x:Name="Subnets" />
+                                <TextBox x:Name="Subnets" Width="65" HorizontalAlignment="Left" />
                                 <TextBlock x:Name="ErrorSubnets" IsVisible="False" Classes="Error" />
                                 <StackPanel Orientation="Horizontal">
                                     <Button  Margin="0,16,12,0" x:Name="BtnReset">Zurücksetzen</Button>

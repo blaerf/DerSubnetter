@@ -32,6 +32,7 @@ public partial class MainWindow : Window
         NetworksListBox.ItemsSource = null;
         DetailsTextBox.IsVisible = true;
         DetailsGrid.IsVisible = false;
+        ClearErrorMessages();
         
     }
 
