@@ -135,7 +135,7 @@ public class IpV4Controller
 
     public List<ISubnetModel> GetNetworkAdresses(uint networkAdress, int prefix, uint neededBits)
     {
-        List<string> subnetAddresses = new();
+        //List<string> subnetAddresses = new();
         List<ISubnetModel> subnetList = new();
 
         int subnetCount = 1 << (int)neededBits;
@@ -158,7 +158,7 @@ public class IpV4Controller
                 SubnetMask = GetIpAddress(GetSubnetmaskFromPrefix((prefix+neededBits).ToString())),
                 Prefix = prefix+(int)neededBits
             });
-            subnetAddresses.Add(GetIpAddress(subnetAddress));
+            //subnetAddresses.Add(GetIpAddress(subnetAddress));
         }
         return subnetList;
     }
