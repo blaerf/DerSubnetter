@@ -6,6 +6,9 @@ namespace DerSubnetter.Controller;
 
 public class IpV4Controller
 {
+    private string _strNetworkAddress;
+    private string _strSubnetMask;
+    private string _strPrefix;
     private uint _networkAdress = 0;
     private uint _subnetMask = 0;
     private int _prefix = 0;
@@ -16,15 +19,49 @@ public class IpV4Controller
     private uint _lastUsableHostAddress = 0;
     private uint _broadcastAddress = 0;
 
+    public string StrNetworkAddress
+    {
+        get { return _strNetworkAddress; }
+        set
+        {
+            if(!IsValidIPv4Network(value))
+                throw new ArgumentException("Ungültige Netzwerk-Adresse.");
+            _strNetworkAddress = value;
+        }
+    }
+
+    public string StrSubnetMask
+    {
+        get { return _strSubnetMask; }
+        set
+        {
+            if(!IsValidSubnetMask(value))
+                throw new ArgumentException("Ungültige Subnetzmaske.");
+            _strSubnetMask = value;
+        }
+    }
+    
+    public string StrPrefix
+    {
+        get { return _strPrefix; }
+        set
+        {
+            if(!IsValidPrefix(value))
+                throw new ArgumentException("Ungültiger Präfix.");
+            _strPrefix = value;
+        }
+    }
+
     public IpV4Controller()
     {
         
     }
-
-    public IpV4Controller(uint networkAdress, int numberOfSubnets, int prefix)
+    
+    public IpV4Controller(string networkAdress,string subnetMask, int numberOfSubnets, string prefix)
     {
-        _networkAdress = networkAdress;
-        _prefix = prefix;
+        _strNetworkAddress = networkAdress;
+        _strSubnetMask = subnetMask;
+        _strPrefix = prefix;
         _numberOfSubnets = numberOfSubnets;
     }
     
