@@ -12,7 +12,7 @@
             <TabItem Header="IPv4">
                 <Border Padding="16">
                     <StackPanel>
-                        <Border x:Name="SubnettingType">
+                        <Border x:Name="SubnettingType"  Margin="0,0,0,16">
                             <StackPanel>
                                 <RadioButton x:Name="BtnSubnettingStatic" Content="statisch" GroupName="SubnettingType"
                                              IsChecked="True" />
@@ -22,25 +22,30 @@
                         </Border>
                         <Border x:Name="SubnettingOptionsStatic">
                             <StackPanel>
-                                <Label Target="NetworkAddress">Netzwerk-Adresse</Label>
-                                <TextBox x:Name="NetworkAddress" />
-                                <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False" Classes="Error" />
-                                <StackPanel Orientation="Horizontal">
-                                    <StackPanel>
-                                        <Label Target="NetworkSubnetmask">Subnetzmaske</Label>
-                                        <TextBox x:Name="NetworkSubnetmask" />
-                                        <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False" Classes="Error" />
+                                <StackPanel Orientation="Horizontal"  Margin="0,0,0,16" >
+                                    <!-- Network Address -->
+                                    <StackPanel Width="150" Margin="0,0,8,0">
+                                    <Label Classes="InputHeader" Target="NetworkAddress">Netzwerk-Adresse</Label>
+                                    <TextBox x:Name="NetworkAddress" />
+                                    <TextBlock x:Name="ErrorNetworkAddress" IsVisible="False" Classes="Error" />
                                     </StackPanel>
-                                    <StackPanel>
-                                        <Label Target="NetworkPrefix">Präfix</Label>
+                                    <!-- Network Prefix -->
+                                    <StackPanel Margin="0,0,8,0">
+                                        <Label Classes="InputHeader" Target="NetworkPrefix">Präfix</Label>
                                         <TextBox x:Name="NetworkPrefix" />
                                         <TextBlock x:Name="ErrorNetworkPrefix" IsVisible="False" Classes="Error" />
                                     </StackPanel>
+                                    <!-- Subnet mask -->
+                                    <StackPanel Width="150">
+                                        <Label Classes="InputHeader" Target="NetworkSubnetmask">Subnetzmaske</Label>
+                                        <TextBox x:Name="NetworkSubnetmask" />
+                                        <TextBlock x:Name="ErrorNetworkSubnetmask" IsVisible="False" Classes="Error" />
+                                    </StackPanel>
                                 </StackPanel>
-                                <Label Target="Subnets">Anzahl Teilnetze</Label>
+                                <Label Classes="InputHeader" Target="Subnets">Anzahl Teilnetze</Label>
                                 <TextBox x:Name="Subnets" />
                                 <TextBlock x:Name="ErrorSubnets" IsVisible="False" Classes="Error" />
-                                <Button x:Name="BtnCalculate">Berechnen</Button>
+                                <Button  Margin="0,16,0,0" x:Name="BtnCalculate">Berechnen</Button>
                             </StackPanel>
 
                         </Border>
