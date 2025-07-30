@@ -18,8 +18,40 @@ public partial class MainWindow : Window
         BtnCalculate.Click += BtnCalculateOnClick;
         NetworksListBox.SelectionChanged += ListBoxNetwork_OnSelectionChanged;
         SubnettingType.Tapped += SubnettingTypeOnTapped;
+        NetworkPrefix.TextChanged += DisableTextBoxOnTextInput;
+        NetworkSubnetmask.TextChanged += DisableTextBoxOnTextInput;
     }
 
+    private void DisableTextBoxOnTextInput(object? sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox textBox)
+        {
+            if (textBox.Name == "NetworkPrefix")
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    NetworkSubnetmask.IsEnabled = true;
+                }
+                else
+                {
+                    NetworkSubnetmask.IsEnabled = false;
+                }
+            }
+            else if (textBox.Name == "NetworkSubnetmask")
+            {
+                if (string.IsNullOrWhiteSpace(textBox.Text))
+                {
+                    NetworkPrefix.IsEnabled = true;
+                }
+                else
+                {
+                    NetworkPrefix.IsEnabled = false;
+                }
+            }
+        }
+    }
+
+    
     private void SubnettingTypeOnTapped(object? sender, TappedEventArgs e)
     {
         if (BtnSubnettingStatic.IsChecked == true && BtnSubnettingDynamic.IsChecked == false)
