@@ -45,7 +45,10 @@
                                 <Label Classes="InputHeader" Target="Subnets">Anzahl Teilnetze</Label>
                                 <TextBox x:Name="Subnets" />
                                 <TextBlock x:Name="ErrorSubnets" IsVisible="False" Classes="Error" />
-                                <Button  Margin="0,16,0,0" x:Name="BtnCalculate">Berechnen</Button>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button  Margin="0,16,12,0" x:Name="BtnReset">Zurücksetzen</Button>
+                                    <Button  Margin="12,16,0,0" x:Name="BtnCalculate">Berechnen</Button>
+                                </StackPanel>
                             </StackPanel>
 
                         </Border>

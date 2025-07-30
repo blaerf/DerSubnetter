@@ -16,10 +16,23 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         BtnCalculate.Click += BtnCalculateOnClick;
+        BtnReset.Click += BtnResetOnClick;
         NetworksListBox.SelectionChanged += ListBoxNetwork_OnSelectionChanged;
         SubnettingType.Tapped += SubnettingTypeOnTapped;
         NetworkPrefix.TextChanged += DisableTextBoxOnTextInput;
         NetworkSubnetmask.TextChanged += DisableTextBoxOnTextInput;
+    }
+
+    private void BtnResetOnClick(object? sender, RoutedEventArgs e)
+    {
+        NetworkAddress.Text = string.Empty;
+        NetworkPrefix.Text = string.Empty;
+        NetworkSubnetmask.Text =  string.Empty;
+        Subnets.Text = string.Empty;
+        NetworksListBox.ItemsSource = null;
+        DetailsTextBox.IsVisible = true;
+        DetailsGrid.IsVisible = false;
+        
     }
 
     private void DisableTextBoxOnTextInput(object? sender, TextChangedEventArgs e)
