@@ -9,6 +9,7 @@ public class IpV4Controller
     private string _strNetworkAddress;
     private string _strSubnetMask;
     private string _strPrefix;
+    private string _strNumberOfSubnets;
     private uint _networkAdress = 0;
     private uint _subnetMask = 0;
     private int _prefix = 0;
@@ -52,17 +53,28 @@ public class IpV4Controller
         }
     }
 
+    public string StrNumberOfSubnets
+    {
+        get { return _strNumberOfSubnets; }
+        set
+        {
+            if(!int.TryParse(value, out _numberOfSubnets)) 
+                throw new ArgumentException("Ungültige Anzahl an Teilnetzen");
+            _strNumberOfSubnets = value;
+        }
+    }
+
     public IpV4Controller()
     {
         
     }
     
-    public IpV4Controller(string networkAdress,string subnetMask, int numberOfSubnets, string prefix)
+    public IpV4Controller(string networkAdress, string subnetMask, string numberOfSubnets, string prefix)
     {
-        _strNetworkAddress = networkAdress;
-        _strSubnetMask = subnetMask;
-        _strPrefix = prefix;
-        _numberOfSubnets = numberOfSubnets;
+        StrNetworkAddress = networkAdress;
+        StrSubnetMask = subnetMask;
+        StrPrefix = prefix;
+        StrNumberOfSubnets = numberOfSubnets;
     }
     
 
@@ -196,5 +208,16 @@ public class IpV4Controller
     {
         
         return (1 << hostBits)-2;
+    }
+
+    public static List<IpV4SubnetModel> CreateFromInputFields(string networkAddress, string subnetMask, string prefix,
+        string subnets)
+    {
+        if (!string.IsNullOrWhiteSpace(subnetMask))
+        {
+            
+        }
+            
+        throw new NotImplementedException();
     }
 }
