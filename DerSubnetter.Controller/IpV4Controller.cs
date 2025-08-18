@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Security.Cryptography.X509Certificates;
+using System.Text.RegularExpressions;
 using DerSubnetter.Model.Interfaces;
 using DerSubnetter.Model.Models;
 
@@ -213,10 +214,18 @@ public class IpV4Controller
     public static List<IpV4SubnetModel> CreateFromInputFields(string networkAddress, string subnetMask, string prefix,
         string subnets)
     {
-        if (!string.IsNullOrWhiteSpace(subnetMask))
+        if (!string.IsNullOrWhiteSpace(networkAddress) && !string.IsNullOrWhiteSpace(subnets))
         {
-            
+            if (!string.IsNullOrWhiteSpace(subnetMask))
+            {
+                var controller = new IpV4Controller(networkAddress, subnetMask, subnets, "");
+            }
+            else if (!string.IsNullOrWhiteSpace(prefix))
+            {
+                var controller = new IpV4Controller(networkAddress, "", subnets, prefix);
+            }
         }
+        
             
         throw new NotImplementedException();
     }
