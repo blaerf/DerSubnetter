@@ -1,7 +1,7 @@
 ﻿namespace DerSubnetter.Model.Models;
 
 /// <summary>
-///     Encapsulates IPv4 specific subnet information such as subnet mask and broadcast address.
+///     Kapselt IPv4-spezifische Subnetzinformationen wie Subnetzmaske und Broadcast-Adresse.
 /// </summary>
 public class IpV4SubnetModel : BaseSubnetModel
 {
@@ -9,17 +9,17 @@ public class IpV4SubnetModel : BaseSubnetModel
     public override bool IsIPv6 => false;
 
     /// <summary>
-    ///     Gets or sets the dotted decimal subnet mask calculated for the subnet.
+    ///     Ruft die berechnete Subnetzmaske in Punktnotation ab oder legt sie fest.
     /// </summary>
     public string SubnetMask { get; set; }
 
     /// <summary>
-    ///     Gets or sets the broadcast address that terminates the subnet's address range.
+    ///     Ruft die Broadcast-Adresse ab oder legt sie fest, welche den Adressbereich des Subnetzes begrenzt.
     /// </summary>
     public string BroadcastAddress { get; set; }
 
     /// <summary>
-    ///     Gets or sets the traditional IPv4 network class (A, B, C, ...), if applicable.
+    ///     Ruft die klassische IPv4-Netzklasse (A, B, C, …) ab oder legt sie fest, sofern anwendbar.
     /// </summary>
     public string NetworkClass { get; set; }
 }

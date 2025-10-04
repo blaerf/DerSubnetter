@@ -3,42 +3,43 @@
 namespace DerSubnetter.Model.Models;
 
 /// <summary>
-///     Provides a common set of properties for IPv4 and IPv6 subnet representations that are exposed to the UI layer.
+///     Stellt einen gemeinsamen Eigenschaftssatz für IPv4- und IPv6-Subnetzmodelle bereit, der der UI-Schicht
+///     zur Verfügung gestellt wird.
 /// </summary>
 public abstract class BaseSubnetModel : ISubnetModel
 {
     /// <summary>
-    ///     Gets or sets the display name used to identify the subnet within generated overviews.
+    ///     Ruft den Anzeigenamen ab oder legt ihn fest, der das Subnetz in generierten Übersichten identifiziert.
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
-    ///     Gets or sets the canonical network address (e.g. 192.168.0.0) of the subnet.
+    ///     Ruft die kanonische Netzwerkadresse (z. B. 192.168.0.0) des Subnetzes ab oder legt sie fest.
     /// </summary>
     public string NetworkAddress { get; set; }
 
     /// <summary>
-    ///     Gets or sets the first usable host address that belongs to the subnet.
+    ///     Ruft die erste nutzbare Host-Adresse des Subnetzes ab oder legt sie fest.
     /// </summary>
     public string FirstHost { get; set; }
 
     /// <summary>
-    ///     Gets or sets the last usable host address that belongs to the subnet.
+    ///     Ruft die letzte nutzbare Host-Adresse des Subnetzes ab oder legt sie fest.
     /// </summary>
     public string LastHost { get; set; }
 
     /// <summary>
-    ///     Gets or sets the prefix length that defines the network portion of the address.
+    ///     Ruft die Präfixlänge ab oder legt sie fest, die den Netzwerkteil der Adresse definiert.
     /// </summary>
     public int Prefix { get; set; }
 
     /// <summary>
-    ///     Gets or sets the number of hosts that can effectively be addressed within the subnet.
+    ///     Ruft die Anzahl der Hosts ab oder legt sie fest, die im Subnetz adressierbar sind.
     /// </summary>
     public int UsableHostCount { get; set; }
 
     /// <summary>
-    ///     Gets a value indicating whether the model represents an IPv6 subnet.
+    ///     Gibt an, ob das Modell ein IPv6-Subnetz repräsentiert.
     /// </summary>
     public abstract bool IsIPv6 { get; }
 }

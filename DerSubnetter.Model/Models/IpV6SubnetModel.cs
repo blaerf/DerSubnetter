@@ -1,7 +1,8 @@
 ﻿namespace DerSubnetter.Model.Models;
 
 /// <summary>
-///     Represents IPv6 subnet metadata while reusing the shared <see cref="BaseSubnetModel"/> contract.
+///     Repräsentiert IPv6-Subnetzmetadaten unter Verwendung des gemeinsamen <see cref="BaseSubnetModel"/>-
+///     Vertrages.
 /// </summary>
 public class IpV6SubnetModel : BaseSubnetModel
 {
