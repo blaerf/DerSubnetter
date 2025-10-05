@@ -94,7 +94,7 @@ public class IpV4Controller
     /// <param name="networkAddress">Die Basis-Netzwerkadresse, die subnettet werden soll.</param>
     /// <param name="subnetMask">Die ursprüngliche Subnetzmaske in Punktnotation.</param>
     /// <param name="numberOfSubnets">Die gewünschte Anzahl zu erzeugender Subnetze.</param>
-    /// <param name="prefix">Optionaler Präfix, der anstelle der Subnetzmaske verwendet werden kann.</param>
+    /// <param name="prefix">Optionales Präfix, der anstelle der Subnetzmaske verwendet werden kann.</param>
     public IpV4Controller(string networkAddress, string subnetMask, string numberOfSubnets, string prefix)
     {
         StrNetworkAddress = networkAddress;

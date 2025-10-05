@@ -8,13 +8,24 @@ using DerSubnetter.Model.Models;
 
 namespace DerSubnetter.View;
 
+/// <summary>
+///     Hauptfenster der Anwendung, das die Interaktion zwischen Benutzeroberfläche und IPv4-Controller koordiniert.
+/// </summary>
 public partial class MainWindow : Window
 {
+    /// <summary>
+    ///     Zuständiger Controller für die Verarbeitung und Validierung von IPv4-spezifischen Eingaben.
+    /// </summary>
     private readonly IpV4Controller _ipV4Controller = new();
 
+    /// <summary>
+    ///     Initialisiert das Hauptfenster und verbindet alle relevanten Ereignisse mit ihren Handlern.
+    /// </summary>
     public MainWindow()
     {
         InitializeComponent();
+
+        // Ereignisbindungen für Benutzeraktionen konfigurieren, um direkte Reaktionen auf Eingaben zu ermöglichen.
         BtnCalculate.Click += BtnCalculateOnClick;
         BtnReset.Click += BtnResetOnClick;
         NetworksListBox.SelectionChanged += ListBoxNetwork_OnSelectionChanged;
@@ -23,6 +34,9 @@ public partial class MainWindow : Window
         NetworkSubnetmask.TextChanged += DisableTextBoxOnTextInput;
     }
 
+    /// <summary>
+    ///     Setzt alle Eingabefelder sowie Anzeigeelemente zurück und entfernt Fehlermeldungen.
+    /// </summary>
     private void BtnResetOnClick(object? sender, RoutedEventArgs e)
     {
         NetworkAddress.Text = string.Empty;
@@ -32,10 +46,16 @@ public partial class MainWindow : Window
         NetworksListBox.ItemsSource = null;
         DetailsTextBox.IsVisible = true;
         DetailsGrid.IsVisible = false;
+
+        // Vorherige Validierungsfehler entfernen, damit die Eingaben neu bewertet werden können.
         ClearErrorMessages();
-        
+
     }
 
+    /// <summary>
+    ///     Sperrt jeweils das alternative Eingabefeld, sobald ein gültiger Text eingegeben wurde, damit die
+    ///     Netzmaske entweder als Präfix oder als dezimale Maske angegeben wird.
+    /// </summary>
     private void DisableTextBoxOnTextInput(object? sender, TextChangedEventArgs e)
     {
         if (sender is TextBox textBox)
@@ -65,7 +85,10 @@ public partial class MainWindow : Window
         }
     }
 
-    
+
+    /// <summary>
+    ///     Blendet die passenden Optionen abhängig vom gewählten Subnetting-Modus ein.
+    /// </summary>
     private void SubnettingTypeOnTapped(object? sender, TappedEventArgs e)
     {
         if (BtnSubnettingStatic.IsChecked == true && BtnSubnettingDynamic.IsChecked == false)
@@ -82,6 +105,9 @@ public partial class MainWindow : Window
         //SubnettingOptionsDynamic.IsVisible = !SubnettingOptionsDynamic.IsVisible;
     }
 
+    /// <summary>
+    ///     Prüft die Benutzerangaben, berechnet die gewünschten Subnetze und zeigt diese in der Liste an.
+    /// </summary>
     private void BtnCalculateOnClick(object? sender, RoutedEventArgs e)
     {
         uint ip = 0;
@@ -142,18 +168,23 @@ public partial class MainWindow : Window
 
         //DetailsTextBox.Text = $"{ip}\n{binaryIp}\n{mask}\n{binaryMask}\n{subnets}";
 
+        // Auf Basis der validierten Werte alle resultierenden Netzwerke bestimmen und anzeigen.
         var networks = _ipV4Controller.GetNetworkAdresses(ip, prefix, (uint)subnets);
 
         NetworksListBox.ItemsSource = networks;
     }
 
+    /// <summary>
+    ///     Zeigt die Details des ausgewählten Subnetzes inklusive Binärdarstellungen an.
+    /// </summary>
     private void ListBoxNetwork_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (NetworksListBox.SelectedItem is IpV4SubnetModel ipv4Subnet)
         {
             DetailsTextBox.IsVisible = false;
             DetailsGrid.IsVisible = true;
-            
+
+            // Ausgewählte Netzwerkinformationen in die Detailansicht übertragen.
             NetworkNameTextBox.Text = ipv4Subnet.Name;
             NetworkAddressTextBox.Text = ipv4Subnet.NetworkAddress;
             NetworkAddressTextBoxBin.Text = "(" + _ipV4Controller.BitToString(_ipV4Controller.GetIpv4Bin(ipv4Subnet.NetworkAddress)) + ")";
@@ -170,6 +201,9 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    ///     Versteckt aktive Fehlermeldungen und bereitet die Oberfläche auf erneute Eingaben vor.
+    /// </summary>
     private void ClearErrorMessages()
     {
         ErrorNetworkAddress.IsVisible = false;
