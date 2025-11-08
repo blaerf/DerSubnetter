@@ -198,19 +198,6 @@ Anzahl Hosts:  62
 
 ---
 
-## Bedeutung des Projekts
-
-Dieses Projekt demonstriert:
-
-- Verständnis von **IP‑Adressierung, Subnetting und Binärarithmetik**  
-- Anwendung von **Softwarearchitektur‑Prinzipien (Trennung der Schichten)**  
-- Umsetzung einer **grafischen Desktop‑Anwendung** in C#  
-- Nutzung moderner .NET‑Technologien für praktische Netzwerk‑Tools  
-
-Der Subnetter eignet sich als **didaktisches Beispiel** für logikgetriebene Anwendungen und als **Portfolio‑Projekt** für Bewerbungen im Bereich Software‑ und Netzwerkentwicklung.
-
----
-
 ## Lizenz
 
 MIT License – freie Nutzung und Modifikation unter Angabe des Urhebers.
