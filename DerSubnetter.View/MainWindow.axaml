@@ -88,7 +88,7 @@
                         <Label Content="Letzter Host" Classes="Header" />
                         <TextBlock Classes="Entry" x:Name="LastHostTextBox" />
                         <TextBlock Classes="Binary" x:Name="LastHostTextBoxBin" />
-                        <Label Content="Prefix" Classes="Header" />
+                        <Label Content="Präfix" Classes="Header" />
                         <TextBlock Classes="Entry" x:Name="PrefixTextBox" />
                         <TextBlock Classes="Binary" x:Name="PrefixTextBoxBin" Margin="0" />
                     </StackPanel>
